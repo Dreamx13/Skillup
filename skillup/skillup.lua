@@ -40,13 +40,14 @@ local master_spells = {
         { name = 'Absorb-DEX',     id = 268, target = '<t>',  jobs = { [8]=33 } },
         { name = 'Absorb-VIT',     id = 269, target = '<t>',  jobs = { [8]=35 } },
     },
+    -- BLM's most effective spell for spam is stone, extremely short cd and extremely low MP cost. Pair with refresh rdm for maximum power. -Dexee
     elemental = {
         { name = 'Stone',          id = 159, target = '<t>',  jobs = { [4]=1,  [5]=4,  [8]=5,  [20]=4  } },
-        { name = 'Water',          id = 169, target = '<t>',  jobs = { [4]=5,  [5]=9,  [8]=11, [20]=8  } },
-        { name = 'Aero',           id = 154, target = '<t>',  jobs = { [4]=9,  [5]=14, [8]=17, [20]=12 } },
-        { name = 'Fire',           id = 144, target = '<t>',  jobs = { [4]=13, [5]=19, [8]=23, [20]=16 } },
-        { name = 'Blizzard',       id = 149, target = '<t>',  jobs = { [4]=17, [5]=24, [8]=29, [20]=20 } },
-        { name = 'Thunder',        id = 164, target = '<t>',  jobs = { [4]=21, [5]=29, [8]=35, [20]=24 } },
+    --    { name = 'Water',          id = 169, target = '<t>',  jobs = { [4]=5,  [5]=9,  [8]=11, [20]=8  } },
+    --    { name = 'Aero',           id = 154, target = '<t>',  jobs = { [4]=9,  [5]=14, [8]=17, [20]=12 } },
+    --    { name = 'Fire',           id = 144, target = '<t>',  jobs = { [4]=13, [5]=19, [8]=23, [20]=16 } },
+    --    { name = 'Blizzard',       id = 149, target = '<t>',  jobs = { [4]=17, [5]=24, [8]=29, [20]=20 } },
+    --    { name = 'Thunder',        id = 164, target = '<t>',  jobs = { [4]=21, [5]=29, [8]=35, [20]=24 } },
     },
     divine = {
         { name = 'Banish',         id = 28,  target = '<t>',  jobs = { [3]=5,  [7]=7  } },
@@ -72,15 +73,17 @@ local master_spells = {
     healing = {
         { name = 'Cure',           id = 1,   target = '<me>', jobs = { [3]=1,  [5]=3,  [7]=5,  [20]=5  } },
     },
+    -- Carbuncle may have a slightly longer cast time, but it is far more MP efficient to cast/dismiss than the spirits across all level ranges. Pair with a refresh RDM for next to zero downtime. -Dexee
     summoning = {
-        { name = 'Fire Spirit',    id = 288, target = '<me>', jobs = { [15]=1 } },
-        { name = 'Ice Spirit',     id = 289, target = '<me>', jobs = { [15]=1 } },
-        { name = 'Air Spirit',     id = 290, target = '<me>', jobs = { [15]=1 } },
-        { name = 'Earth Spirit',   id = 291, target = '<me>', jobs = { [15]=1 } },
-        { name = 'Thunder Spirit', id = 292, target = '<me>', jobs = { [15]=1 } },
-        { name = 'Water Spirit',   id = 293, target = '<me>', jobs = { [15]=1 } },
-        { name = 'Light Spirit',   id = 294, target = '<me>', jobs = { [15]=1 } },
-        { name = 'Dark Spirit',    id = 295, target = '<me>', jobs = { [15]=1 } },
+    --    { name = 'Fire Spirit',    id = 288, target = '<me>', jobs = { [15]=1 } },
+    --    { name = 'Ice Spirit',     id = 289, target = '<me>', jobs = { [15]=1 } },
+    --    { name = 'Air Spirit',     id = 290, target = '<me>', jobs = { [15]=1 } },
+    --    { name = 'Earth Spirit',   id = 291, target = '<me>', jobs = { [15]=1 } },
+    --    { name = 'Thunder Spirit', id = 292, target = '<me>', jobs = { [15]=1 } },
+    --    { name = 'Water Spirit',   id = 293, target = '<me>', jobs = { [15]=1 } },
+    --    { name = 'Light Spirit',   id = 294, target = '<me>', jobs = { [15]=1 } },
+    --    { name = 'Dark Spirit',    id = 295, target = '<me>', jobs = { [15]=1 } },
+        { name = 'Carbuncle',      id = 296, target = '<me>', jobs = { [15]=1 } },
     },
     bard = {
         { name = "Knight's Minne", id = 389, target = '<me>', jobs = { [10]=1  } },
@@ -208,7 +211,7 @@ local bows = gear_list({
 local arrows = gear_list({
     { 'Wooden Arrow', 1, 120 }, { 'Bone Arrow', 1, 120 }, { 'Crude Arrow', 1, 120 }, { 'Crude Arrow +1', 1, 120 },
     { 'Iron Arrow', 1, 120 }, { 'Silver Arrow', 1, 120 }, { 'Kabura Arrow', 1, 120 }, { 'Fire Arrow', 1, 120 },
-    { 'Marid Arrow', 1, 120 }, { 'Paralysis Arrow', 1, 120 },
+    { 'Marid Arrow', 1, 120 }, { 'Paralysis Arrow', 1, 120 }, { 'Stone Arrow', 1, 120 },
 })
 
 local crossbows = gear_list({
@@ -602,12 +605,12 @@ local mode_rank = {
     bard       = { [10]='C' },
     stringed   = { [10]='C' },
     wind       = { [10]='C' },
-    ninjutsu   = { [13]='A+' },
+    ninjutsu   = { [13]='A-' }, --NIN has A- during era and current retail -Dexee
     blue       = { [16]='A+' },
-    archery      = { [1]='D', [5]='D', [6]='C-', [11]='A+', [12]='C+', [13]='E' },
-    marksmanship = { [1]='D', [6]='C+', [8]='E', [11]='A+', [13]='C', [17]='B' },
+    archery      = { [1]='D', [5]='D', [6]='C-', [11]='A-', [12]='C+', [13]='E' }, --RNG is A- in era. -Dexee
+    marksmanship = { [1]='D', [6]='C+', [8]='E', [11]='A-', [13]='C', [17]='B' }, --RNG is A- in era. -Dexee
     throwing     = { [1]='D', [2]='E', [3]='E', [4]='D', [5]='F', [6]='D', [10]='E', [11]='C-',
-                     [12]='C+', [13]='A+', [17]='C+', [18]='C+', [19]='C+', [20]='D' },
+                     [12]='C+', [13]='A-', [17]='C+', [18]='C+', [19]='C+', [20]='D' },
 }
 
 -- Skill cap for a mode at the given main job and level (nil if unknown or above level 75).
