@@ -1,3 +1,39 @@
+What changed since 2.3
+
+Skill bonuses
+
+Gear and merit bonuses to a skill no longer stop the loop early.
+"Capped" is now judged from your base skill.
+The loop stops only when a "reaches level" line in chat confirms you're at the cap, or when you look capped and have gone 5 minutes without a skill-up.
+The window shows "(+bonus)" when the game says capped but your base skill isn't.
+
+Paladin-
+- It can now train Enhancing using Protect.
+
+New jobs!!
+- Scholar, Geomancer and Rune Fencer now have correct spell lists and skill ranks.
+
+
+
+"... of Trials" weapons adjustments: 
+Each weapon's two resists now come from a table.
+A weapon counts as broken only when predicted resists on table have dropped off character. The table of all 12 weapons is in the README.
+
+
+Bugfixes/Skill corrections (Thank you Dexee):
+
+Black Mage and Geomancer cast Stone only for Elemental.
+Summoner summons Carbuncle, releases it, and repeats. 
+Stone Arrow added to the arrow list.
+A- skill ranks for Ninja (Ninjutsu) and Ranger (Archery and Marksmanship), which lowers their displayed caps.
+
+
+
+
+
+
+
+
 # SkillUp
 
 An [Ashita v4](https://www.ashitaxi.com/) addon for Final Fantasy XI that automatically trains
